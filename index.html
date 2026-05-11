@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Proyección Bayesiana del Litio en Chile</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 30px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1600px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: left;
+            border-bottom: 3px solid #e67e22;
+            padding-bottom: 15px;
+        }
+        .kpi-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .kpi-card {
+            background: ;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 200px;
+            text-align: left;
+            box-shadow: ;
+            margin: 10px;
+        }
+        .kpi-card.blue {
+            background: ;
+        }
+        .kpi-card.blue {
+            background: ;
+        }
+        .kpi-card.blue {
+            background: ;
+        }
+        .kpi-value {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+        .kpi-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 14px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .historico {
+            background-color: #fff3e0;
+        }
+        .proyeccion {
+            background-color: #e8f5e8;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .highlight {
+            background-color: #ffff99;
+            font-weight: bold;
+        }
+        .leyenda {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .leyenda-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PROYECCIÓN BAYESIANA DEL SECTOR DEL LITIO EN CHILE<br>
+            <span style="font-size: 15px; ">Modelo con Memoria Histórica 2022-2025 | 
+            Empleo variable -- </span> <br>
+ <span style="font-size: 15px; "> Rob de la Vega / SPT </span>
+        </h1>
+
+        <div class="leyenda">
+            <div class="leyenda-item">
+                <div class="color-box" style=";"></div>
+                <span>Datos Históricos (2022-2025)</span>
+            </div>
+            <div class="leyenda-item">
+                <div class="color-box" style=""></div>
+                <span>Proyección (2026-2035)</span>
+            </div>
+        </div>
+
+        <div class="kpi-container">
+            <div class="kpi-card blue">
+                <div class="kpi-label">EMPLEO 2025 (BASE REAL)</div>
+                <div class="kpi-value">7,000</div>
+                <div>personas</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-label">EMPLEO 2035</div>
+                <div class="kpi-value">8,371</div>
+                <div>personas | +19.6%</div>
+            </div>
+            <div class="kpi-card orange">
+                <div class="kpi-label">PRODUCCIÓN 2035</div>
+                <div class="kpi-value">349</div>
+                <div>ktons | +62.3%</div>
+            </div>
+            <div class="kpi-card" style="background: ">
+                <div class="kpi-label">M-RATIO 2035</div>
+                <div class="kpi-value">1.03</div>
+                <div>CALIBRADO</div>
+            </div>
+        </div>
+
+        <div style="margin: 30px 0;">
+            <div>                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.4.0.min.js" integrity="sha256-KEmPoupLpFyGMyGAiOsiNDbKDKAvxXAn/W+oQa0ZAfk=" crossorigin="anonymous"></script>                <div id="9df8147c-b276-4908-bc2f-0eefbe8ecbf1" class="plotly-graph-div" style="height:1200px; width:1600px;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("9df8147c-b276-4908-bc2f-0eefbe8ecbf1")) {                    Plotly.newPlot(                        "9df8147c-b276-4908-bc2f-0eefbe8ecbf1",                        [{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003eEmpleo: %{y:,.0f} personas\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"darkblue","width":4},"marker":{"size":10,"symbol":"circle"},"mode":"lines+markers","name":"Empleo","x":{"dtype":"i2","bdata":"6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"y":{"dtype":"f8","bdata":"AAAAAABYu0AAAAAAAFi7QAAAAAAAM7lAmpmZmZnyuUCamZmZmdO6QAAAAAAAqbtAmpmZmZmJvECamZmZmU+9QDMzMzMzGr5AMzMzMzP5vkDNzMzMzN6\u002fQDMzMzOzWcBA"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003ePrecio: US$ %{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"orange","width":3},"marker":{"size":8,"symbol":"diamond"},"mode":"lines+markers","name":"Precio","x":{"dtype":"i2","bdata":"5gfnB+gH6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"y":{"dtype":"f8","bdata":"AAAAAAAX8UAAAAAAAPnlQAAAAAAATM1AAAAAAACU0UAAAAAAAJTRQM3MzMwMCtFAMzMzMzMo0UCamZmZmSrSQM3MzMwMfNJAmpmZmZnT0kCamZmZmSDSQAAAAADAWNFAMzMzMzME0UCamZmZWanQQAAAAACAIs9A"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003eProducci\u00f3n: %{y:,.1f} ktons\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"green","width":3},"marker":{"size":8,"symbol":"square"},"mode":"lines+markers","name":"Producci\u00f3n","x":{"dtype":"i2","bdata":"5gfnB+gH6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"y":{"dtype":"f8","bdata":"AAAAAAAAZEAAAAAAAIBmQAAAAAAAAGlAAAAAAADgakAAAAAAAOBqQHsUrkfhKmxA7FG4HoWbbUDNzMzMzDxvQD0K16NwbXBAmpmZmZlJcUCkcD0K1xtyQGZmZmZm9nJAFK5H4Xrkc0CF61G4Ht10QHE9Ctej0HVA"},"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003eM-Ratio: %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"red","width":4},"marker":{"size":10,"symbol":"circle"},"mode":"lines+markers","name":"M-Ratio","x":{"dtype":"i2","bdata":"5gfnB+gH6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"y":{"dtype":"f8","bdata":"zczMzMzM9D+amZmZmZnxP5qZmZmZmek\u002fMzMzMzMz6z8zMzMzMzPrP\u002fYoXI\u002fC9fA\u002f9ihcj8L18D\u002f2KFyPwvXwP83MzMzMzPA\u002fzczMzMzM8D+kcD0K16PwP6RwPQrXo\u002fA\u002fpHA9Ctej8D97FK5H4XrwP3sUrkfhevA\u002f"},"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hoverinfo":"skip","line":{"color":"gray","dash":"dash","width":2},"mode":"lines","name":"Calibraci\u00f3n perfecta (M=1.0)","showlegend":true,"x":[2022,2035],"y":[1.0,1.0],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003eProductividad: %{y:.1f} tons\u002fpersona\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"purple","width":3},"marker":{"size":8,"symbol":"triangle-up"},"mode":"lines+markers","name":"Productividad","x":{"dtype":"i2","bdata":"6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"y":{"dtype":"f8","bdata":"MzMzMzOzPkBu27Zt27Y+QDMzMzMzc0FAmpmZmZnZQUAzMzMzMzNCQM3MzMzMjEJAMzMzMzPzQkDNzMzMzExDQDMzMzMzs0NAzczMzMwMREAzMzMzM3NEQJqZmZmZ2URA"},"type":"scatter","xaxis":"x5","yaxis":"y5"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003eBrecha: %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"brown","width":3},"marker":{"size":8,"symbol":"diamond"},"mode":"lines+markers","name":"Brecha","x":{"dtype":"i2","bdata":"5gfnB+gH6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"y":{"dtype":"f8","bdata":"zczMzMzM7D8zMzMzMzPrPz0K16NwPeo\u002fmpmZmZmZ6T+amZmZmZnpP6RwPQrXo+g\u002frkfhehSu5z+4HoXrUbjmP8P1KFyPwuU\u002fzczMzMzM5D8pXI\u002fC9SjkPzMzMzMzM+M\u002fj8L1KFyP4j\u002fsUbgehevhP\u002fYoXI\u002fC9eA\u002f"},"type":"scatter","xaxis":"x6","yaxis":"y6"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003emeta-d': %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"blue","dash":"dash","width":3},"marker":{"size":8,"symbol":"square"},"mode":"lines+markers","name":"meta-d' (ideal)","x":{"dtype":"i2","bdata":"6QfqB+sH7AftB+4H7wfwB\u002fEH8gfzBw=="},"y":{"dtype":"f8","bdata":"FK5H4XoUAECkcD0K16MAQEjhehSuRwFA7FG4HoXrAUCPwvUoXI8CQDMzMzMzMwNA7FG4HoXrA0C4HoXrUbgEQHE9CtejcAVAUrgehetRBkAfhetRuB4HQA=="},"type":"scatter","xaxis":"x7","yaxis":"y7"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003eGCP: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"red","width":3},"marker":{"size":8,"symbol":"circle"},"mode":"lines+markers","name":"GCP (reportada)","x":{"dtype":"i2","bdata":"6QfqB+sH7AftB+4H7wfwB\u002fEH8gfzBw=="},"y":{"dtype":"f8","bdata":"mpmZmZmZAUA9CtejcD3+P1yPwvUoXP8\u002f4XoUrkfhAECF61G4HoUBQHsUrkfhegJAmpmZmZmZA0BmZmZmZmYEQDMzMzMzMwVAKVyPwvUoBkD2KFyPwvUGQA=="},"type":"scatter","xaxis":"x7","yaxis":"y7"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003eEHA: %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"teal","width":3},"marker":{"size":8,"symbol":"circle"},"mode":"lines+markers","name":"EHA (Experiencia)","x":{"dtype":"i2","bdata":"5gfnB+gH6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"y":{"dtype":"f8","bdata":"AAAAAAAA0D8zMzMzMzPTP8P1KFyPwtU\u002fUrgehetR2D9SuB6F61HYP5qZmZmZmdk\u002f4XoUrkfh2j8pXI\u002fC9SjcP3E9CtejcN0\u002fuB6F61G43j8AAAAAAADgP6RwPQrXo+A\u002f9ihcj8L14D+amZmZmZnhPz0K16NwPeI\u002f"},"type":"scatter","xaxis":"x8","yaxis":"y9"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{x}\u003c\u002fb\u003e\u003cbr\u003eKII-A: %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"goldenrod","width":3},"marker":{"size":8,"symbol":"square"},"mode":"lines+markers","name":"KII-A (Complejidad)","x":{"dtype":"i2","bdata":"5gfnB+gH6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"y":{"dtype":"f8","bdata":"mpmZmZmZ2T8pXI\u002fC9SjcP7gehetRuN4\u002fpHA9Ctej4D+kcD0K16PgP0jhehSuR+E\u002f7FG4HoXr4T89CtejcD3iP+F6FK5H4eI\u002fhetRuB6F4z\u002fXo3A9CtfjP3sUrkfheuQ\u002fzczMzMzM5D9xPQrXo3DlP8P1KFyPwuU\u002f"},"type":"scatter","xaxis":"x8","yaxis":"y9"},{"hovertemplate":"\u003cb\u003eA\u00f1o %{text}\u003c\u002fb\u003e\u003cbr\u003eProducci\u00f3n: %{x:.1f} ktons\u003cbr\u003eEmpleo: %{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":{"dtype":"i2","bdata":"6QfpB+oH6wfsB+0H7gfvB\u002fAH8QfyB\u002fMH"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"showscale":true,"size":12},"mode":"markers+text","name":"A\u00f1os","text":{"dtype":"f8","bdata":"AAAAAACkn0AAAAAAAKSfQAAAAAAAqJ9AAAAAAACsn0AAAAAAALCfQAAAAAAAtJ9AAAAAAAC4n0AAAAAAALyfQAAAAAAAwJ9AAAAAAADEn0AAAAAAAMifQAAAAAAAzJ9A"},"textposition":"top center","x":{"dtype":"f8","bdata":"AAAAAADgakAAAAAAAOBqQHsUrkfhKmxA7FG4HoWbbUDNzMzMzDxvQD0K16NwbXBAmpmZmZlJcUCkcD0K1xtyQGZmZmZm9nJAFK5H4Xrkc0CF61G4Ht10QHE9Ctej0HVA"},"y":{"dtype":"f8","bdata":"AAAAAABYu0AAAAAAAFi7QAAAAAAAM7lAmpmZmZnyuUCamZmZmdO6QAAAAAAAqbtAmpmZmZmJvECamZmZmU+9QDMzMzMzGr5AMzMzMzP5vkDNzMzMzN6\u002fQDMzMzOzWcBA"},"type":"scatter","xaxis":"x9","yaxis":"y10"},{"hoverinfo":"skip","line":{"color":"gray","dash":"dot","width":2},"mode":"lines","name":"Tendencia","x":{"dtype":"f8","bdata":"AAAAAADgakCLN7V4UwtrQBdvavGmNmtAoqYfavpha0At3tTiTY1rQLkViluhuGtARE0\u002f1PTja0DPhPRMSA9sQFu8qcWbOmxA5vNePu9lbEBxKxS3QpFsQP1iyS+WvGxAiJp+qOnnbEAT0jMhPRNtQJ8J6ZmQPm1AKkGeEuRpbUC1eFOLN5VtQEGwCASLwG1AzOe9fN7rbUBXH3P1MRduQONWKG6FQm5Abo7d5thtbkD5xZJfLJluQIX9R9h\u002fxG5AEDX9UNPvbkCcbLLJJhtvQCekZ0J6Rm9Astscu81xb0A+E9IzIZ1vQMlKh6x0yG9AVII8Jcjzb0Dw3PjOjQ9wQLV4U4s3JXBAexSuR+E6cEBBsAgEi1BwQAZMY8A0ZnBAzOe9fN57cECSgxg5iJFwQFcfc\u002fUxp3BAHbvNsdu8cEDjVihuhdJwQKjygiov6HBAbo7d5tj9cEA0KjijghNxQPnFkl8sKXFAv2HtG9Y+cUCF\u002fUfYf1RxQEqZopQpanFAEDX9UNN\u002fcUDW0FcNfZVxQJxssskmq3FAYQgNhtDAcUAnpGdCetZxQOw\u002fwv4j7HFAstscu80BckB4d3d3dxdyQD4T0jMhLXJAA68s8MpCckDJSoesdFhyQI7m4WgebnJAVII8JciDckAaHpfhcZlyQOC58Z0br3JApVVMWsXEckBr8aYWb9pyQDCNAdMY8HJA9ihcj8IFc0C8xLZLbBtzQIJgEQgWMXNAR\u002fxrxL9Gc0ANmMaAaVxzQNIzIT0TcnNAmM97+byHc0Bea9a1Zp1zQCQHMXIQs3NA6aKLLrrIc0CvPubqY95zQHTaQKcN9HNAOnabY7cJdEAAEvYfYR90QMatUNwKNXRAi0mrmLRKdEBR5QVVXmB0QBaBYBEIdnRA3By7zbGLdECiuBWKW6F0QGhUcEYFt3RALfDKAq\u002fMdEDziyW\u002fWOJ0QLgngHsC+HRAfsPaN6wNdUBEXzX0VSN1QAr7j7D\u002fOHVAz5bqbKlOdUCVMkUpU2R1QFrOn+X8eXVAIGr6oaaPdUDmBVVeUKV1QKyhrxr6unVAcT0K16PQdUA="},"y":{"dtype":"f8","bdata":"mqJD\u002feXiuUDkXPA1bfO5QDAXnW70A7pAfNFJp3sUukDGi\u002fbfAiW6QBJGoxiKNbpAXgBQURFGukCouvyJmFa6QPR0qcIfZ7pAQC9W+6Z3ukCK6QI0Loi6QNajr2y1mLpAIl5cpTypukBsGAnew7m6QLjStRZLyrpABI1iT9LaukBORw+IWeu6QJoBvMDg+7pA5rto+WcMu0AwdhUy7xy7QHwwwmp2LbtAyOpuo\u002f09u0ASpRvchE67QF5fyBQMX7tAqhl1TZNvu0D10yGGGoC7QECOzr6hkLtAjEh79yihu0DXAigwsLG7QCK91Gg3wrtAbneBob7Su0C5MS7aReO7QATs2hLN87tAUKaHS1QEvECbYDSE2xS8QOYa4bxiJbxAMtWN9ek1vEB9jzoucUa8QMhJ52b4VrxAFASUn39nvEBfvkDYBni8QKp47RCOiLxA9jKaSRWZvEBB7UaCnKm8QIyn87ojurxA2GGg86rKvEAjHE0sMtu8QG7W+WS567xAupCmnUD8vEAFS1PWxwy9QFAFAA9PHb1AnL+sR9YtvUDneVmAXT69QDI0BrnkTr1Afu6y8WtfvUDJqF8q82+9QBVjDGN6gL1AYB25mwGRvUCr12XUiKG9QPaREg0Qsr1AQky\u002fRZfCvUCNBmx+HtO9QNnAGLel471AJHvF7yz0vUBvNXIotAS+QLrvHmE7Fb5ABqrLmcIlvkBRZHjSSTa+QJ0eJQvRRr5A6NjRQ1hXvkAzk35832e+QH5NK7VmeL5AygfY7e2IvkAVwoQmdZm+QGF8MV\u002f8qb5ArDbel4O6vkD38IrQCsu+QEKrNwmS275AjmXkQRnsvkDZH5F6oPy+QCXaPbMnDb9AcJTq664dv0C7TpckNi6\u002fQAYJRF29Pr9AUsPwlURPv0CdfZ3Oy1+\u002fQOk3SgdTcL9ANPL2P9qAv0B\u002frKN4YZG\u002fQMpmULHoob9AFiH96W+yv0Bh26ki98K\u002fQK2VVlt+079A+E8DlAXkv0BDCrDMjPS\u002fQEdirgKKAsBAbb8En80KwECSHFs7ERPAQLh5sddUG8BA3tYHdJgjwEA="},"type":"scatter","xaxis":"x9","yaxis":"y10"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.24666666666666667],"title":{"text":"A\u00f1o"}},"yaxis":{"anchor":"x","domain":[0.7466666666666667,1.0],"title":{"text":"Personas"},"tickformat":",.0f"},"xaxis2":{"anchor":"y2","domain":[0.3466666666666667,0.5933333333333334],"title":{"text":"A\u00f1o"}},"yaxis2":{"anchor":"x2","domain":[0.7466666666666667,1.0],"title":{"text":"USD\u002fton"},"tickformat":",.0f"},"xaxis3":{"anchor":"y3","domain":[0.6933333333333334,0.9400000000000001],"title":{"text":"A\u00f1o"}},"yaxis3":{"anchor":"x3","domain":[0.7466666666666667,1.0],"title":{"text":"ktons"}},"xaxis4":{"anchor":"y4","domain":[0.0,0.24666666666666667],"title":{"text":"A\u00f1o"}},"yaxis4":{"anchor":"x4","domain":[0.37333333333333335,0.6266666666666667],"title":{"text":"M-Ratio"},"range":[0.6,1.4]},"xaxis5":{"anchor":"y5","domain":[0.3466666666666667,0.5933333333333334],"title":{"text":"A\u00f1o"}},"yaxis5":{"anchor":"x5","domain":[0.37333333333333335,0.6266666666666667],"title":{"text":"tons\u002fpersona"}},"xaxis6":{"anchor":"y6","domain":[0.6933333333333334,0.9400000000000001],"title":{"text":"A\u00f1o"}},"yaxis6":{"anchor":"x6","domain":[0.37333333333333335,0.6266666666666667],"title":{"text":"\u00cdndice (0-1)"}},"xaxis7":{"anchor":"y7","domain":[0.0,0.24666666666666667],"title":{"text":"A\u00f1o"}},"yaxis7":{"anchor":"x7","domain":[0.0,0.25333333333333335],"title":{"text":"Valor"}},"yaxis8":{"anchor":"x7","overlaying":"y7","side":"right","title":{"text":"Valor"}},"xaxis8":{"anchor":"y9","domain":[0.3466666666666667,0.5933333333333334],"title":{"text":"A\u00f1o"}},"yaxis9":{"anchor":"x8","domain":[0.0,0.25333333333333335],"title":{"text":"\u00cdndice"}},"xaxis9":{"anchor":"y10","domain":[0.6933333333333334,0.9400000000000001],"title":{"text":"Producci\u00f3n (ktons)"}},"yaxis10":{"anchor":"x9","domain":[0.0,0.25333333333333335],"title":{"text":"Empleo (personas)"},"tickformat":",.0f"},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Empleo (NPT) - Variable Clave","x":0.12333333333333334,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Precio del Litio (USD\u002fton)","x":0.47000000000000003,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Producci\u00f3n (ktons)","x":0.8166666666666667,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"M-Ratio: Ciclo Metacognitivo Completo","x":0.12333333333333334,"xanchor":"center","xref":"paper","y":0.6266666666666667,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Productividad Laboral (tons\u002fpersona)","x":0.47000000000000003,"xanchor":"center","xref":"paper","y":0.6266666666666667,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Brecha Tecnol\u00f3gica","x":0.8166666666666667,"xanchor":"center","xref":"paper","y":0.6266666666666667,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Confianza: Ideal vs Reportada","x":0.12333333333333334,"xanchor":"center","xref":"paper","y":0.25333333333333335,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u00cdndices de Desarrollo (EHA, KII-A)","x":0.47000000000000003,"xanchor":"center","xref":"paper","y":0.25333333333333335,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Correlaci\u00f3n Empleo-Producci\u00f3n","x":0.8166666666666667,"xanchor":"center","xref":"paper","y":0.25333333333333335,"yanchor":"bottom","yref":"paper"},{"arrowcolor":"red","arrowhead":2,"arrowsize":1,"arrowwidth":2,"font":{"color":"red","family":"Arial Black","size":12},"showarrow":true,"text":"7.000 (BASE REAL)","x":2025,"xref":"x","y":7000,"yref":"y"}],"shapes":[{"fillcolor":"red","line":{"width":0},"opacity":0.2,"type":"rect","x0":2022,"x1":2023.5,"xref":"x4","y0":0,"y1":1,"yref":"y4 domain"},{"fillcolor":"orange","line":{"width":0},"opacity":0.2,"type":"rect","x0":2023.5,"x1":2025,"xref":"x4","y0":0,"y1":1,"yref":"y4 domain"},{"fillcolor":"blue","line":{"width":0},"opacity":0.2,"type":"rect","x0":2025,"x1":2028,"xref":"x4","y0":0,"y1":1,"yref":"y4 domain"},{"fillcolor":"green","line":{"width":0},"opacity":0.2,"type":"rect","x0":2028,"x1":2035,"xref":"x4","y0":0,"y1":1,"yref":"y4 domain"}],"title":{"font":{"size":18,"family":"Arial Black"},"text":"\u003cb\u003e\u003c\u002fb\u003e\u003cbr\u003e\u003csup\u003e\u003c\u002fsup\u003e","x":0.5},"legend":{"orientation":"h","yanchor":"bottom","y":1.02,"xanchor":"center","x":0.5},"height":1200,"width":1600,"showlegend":true,"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div>
+        </div>
+
+        <h2 style="color: #2c3e50; border-left: 5px solid #e67e22; padding-left: 15px;"> TABLA CONSOLIDADA 2022-2035</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Año</th>
+                    <th>Tipo</th>
+                    <th>Precio (USD)</th>
+                    <th>Producción (ktons)</th>
+                    <th>EMPLEO (NPT)</th>
+                    <th>tons/pers)</th>
+                    <th>M-Ratio</th>
+                    <th>Brecha Tech</th>
+                    <th>EHA</th>
+                    <th>KII-A</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr class="historico">
+                    <td><b>2022</b></td>
+                    <td>Histórico</td>
+                    <td>$70,000</td>
+                    <td>160.0</td>
+                    <td><b>—</b></td>
+                    <td>—</td>
+                    <td>1.300</td>
+                    <td>0.90</td>
+                    <td>0.25</td>
+                    <td>0.40</td>
+                </tr>
+    
+                <tr class="historico">
+                    <td><b>2023</b></td>
+                    <td>Histórico</td>
+                    <td>$45,000</td>
+                    <td>180.0</td>
+                    <td><b>—</b></td>
+                    <td>—</td>
+                    <td>1.100</td>
+                    <td>0.85</td>
+                    <td>0.30</td>
+                    <td>0.44</td>
+                </tr>
+    
+                <tr class="historico">
+                    <td><b>2024</b></td>
+                    <td>Histórico</td>
+                    <td>$15,000</td>
+                    <td>200.0</td>
+                    <td><b>—</b></td>
+                    <td>—</td>
+                    <td>0.800</td>
+                    <td>0.82</td>
+                    <td>0.34</td>
+                    <td>0.48</td>
+                </tr>
+    
+                <tr class="historico highlight">
+                    <td><b>2025</b></td>
+                    <td>Histórico</td>
+                    <td>$18,000</td>
+                    <td>215.0</td>
+                    <td><b>7,000</b></td>
+                    <td>30.7</td>
+                    <td>0.850</td>
+                    <td>0.80</td>
+                    <td>0.38</td>
+                    <td>0.52</td>
+                </tr>
+    
+                <tr class="proyeccion highlight">
+                    <td><b>2025</b></td>
+                    <td>Proyección</td>
+                    <td>$18,000</td>
+                    <td>215.0</td>
+                    <td><b>7,000</b></td>
+                    <td>30.7</td>
+                    <td>0.850</td>
+                    <td>0.80</td>
+                    <td>0.38</td>
+                    <td>0.52</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2026</b></td>
+                    <td>Proyección</td>
+                    <td>$17,448</td>
+                    <td>225.3</td>
+                    <td><b>6,451</b></td>
+                    <td>34.9</td>
+                    <td>1.060</td>
+                    <td>0.77</td>
+                    <td>0.40</td>
+                    <td>0.54</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2027</b></td>
+                    <td>Proyección</td>
+                    <td>$17,569</td>
+                    <td>236.9</td>
+                    <td><b>6,643</b></td>
+                    <td>35.7</td>
+                    <td>1.060</td>
+                    <td>0.74</td>
+                    <td>0.42</td>
+                    <td>0.56</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2028</b></td>
+                    <td>Proyección</td>
+                    <td>$18,602</td>
+                    <td>249.9</td>
+                    <td><b>6,868</b></td>
+                    <td>36.4</td>
+                    <td>1.060</td>
+                    <td>0.71</td>
+                    <td>0.44</td>
+                    <td>0.57</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2029</b></td>
+                    <td>Proyección</td>
+                    <td>$18,928</td>
+                    <td>262.8</td>
+                    <td><b>7,081</b></td>
+                    <td>37.1</td>
+                    <td>1.050</td>
+                    <td>0.68</td>
+                    <td>0.46</td>
+                    <td>0.59</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2030</b></td>
+                    <td>Proyección</td>
+                    <td>$19,278</td>
+                    <td>276.6</td>
+                    <td><b>7,306</b></td>
+                    <td>37.9</td>
+                    <td>1.050</td>
+                    <td>0.65</td>
+                    <td>0.48</td>
+                    <td>0.61</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2031</b></td>
+                    <td>Proyección</td>
+                    <td>$18,562</td>
+                    <td>289.7</td>
+                    <td><b>7,504</b></td>
+                    <td>38.6</td>
+                    <td>1.040</td>
+                    <td>0.63</td>
+                    <td>0.50</td>
+                    <td>0.62</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2032</b></td>
+                    <td>Proyección</td>
+                    <td>$17,763</td>
+                    <td>303.4</td>
+                    <td><b>7,706</b></td>
+                    <td>39.4</td>
+                    <td>1.040</td>
+                    <td>0.60</td>
+                    <td>0.52</td>
+                    <td>0.64</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2033</b></td>
+                    <td>Proyección</td>
+                    <td>$17,425</td>
+                    <td>318.3</td>
+                    <td><b>7,929</b></td>
+                    <td>40.1</td>
+                    <td>1.040</td>
+                    <td>0.58</td>
+                    <td>0.53</td>
+                    <td>0.65</td>
+                </tr>
+    
+                <tr class="proyeccion">
+                    <td><b>2034</b></td>
+                    <td>Proyección</td>
+                    <td>$17,061</td>
+                    <td>333.8</td>
+                    <td><b>8,159</b></td>
+                    <td>40.9</td>
+                    <td>1.030</td>
+                    <td>0.56</td>
+                    <td>0.55</td>
+                    <td>0.67</td>
+                </tr>
+    
+                <tr class="proyeccion highlight">
+                    <td><b>2035</b></td>
+                    <td>Proyección</td>
+                    <td>$15,941</td>
+                    <td>349.0</td>
+                    <td><b>8,371</b></td>
+                    <td>41.7</td>
+                    <td>1.030</td>
+                    <td>0.53</td>
+                    <td>0.57</td>
+                    <td>0.68</td>
+                </tr>
+    
+            </tbody>
+        </table>
+
+        <div style="margin-top: 40px; padding: 20px; background-color: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #2c3e50;"> CONCLUSIONES DEL MODELO CON MEMORIA HISTÓRICA</h3>
+            <ul style="font-size: 16px; line-height: 1.8;">
+                <li><b> La crisis de 2024 (precio $15.000) dejó una cicatriz:</b> El M-Ratio cae a 0.80, 
+                la confianza toca mínimo 1.8. El sector "aprende" que los precios pueden colapsar.</li>
+                <li><b> Empleo, la variable protagonista:</b> De 7.000 (2025) a 8,371 
+                personas en 2035. Crecimiento del 19.6%, muy por 
+                debajo del crecimiento de producción (62.3%). La 
+                productividad explica la diferencia.</li>
+                <li><b> La confianza se recupera LENTAMENTE:</b> Pasa de 1.8 (2024) a 2.87 (2035). 
+                Nunca vuelve a la euforia de 4.8 (2022). La memoria del trauma persiste.</li>
+                <li><b> Madurez metacognitiva:</b> El M-Ratio termina en 1.03 en 2035, 
+                en zona óptima. El sector finalmente "se conoce a sí mismo".</li>
+                <li><b> Productividad clave:</b> Mejora de 30.7 a 41.7 tons/persona (+35.8%). Cada 
+                persona produce más, por eso el empleo crece menos que la producción.</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; justify-content: space-around; flex-wrap: wrap;">
+            <div style=" color: black; padding: 15px; border-radius: 8px; 
+            width: 30%; min-width: 200px; margin: 5px;">
+                <b> Fase Burbuja (2022-2023)</b><br>
+                M-Ratio > 1.2<br>
+                Confianza > 4.5
+            </div>
+            <div style="color: black; padding: 15px; border-radius: 8px; 
+            width: 30%; min-width: 200px; margin: 5px;">
+                <b> Fase Crisis (2024)</b><br>
+                M-Ratio = 0.80<br>
+                Confianza = 1.8
+            </div>
+            <div style="color: black; padding: 15px; border-radius: 8px; width: 30%; min-width: 200px; margin: 5px;">
+                <b> Fase Recuperación (2025-2035)</b><br>
+                M-Ratio 0.85 → 1.03<br>
+                Confianza 2.2 → 2.87
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Modelo de Proyección Bayesiana inspirado en metadpy | Datos base: Sernageomin, Cochilco | Fecha de generación: 09/03/2026 13:23</p>
+            <p>El litio chileno: de la euforia a la madurez, pasando por la crisis. La historia importa. </p>
+        </div>
+    </div>
+</body>
+</html>
